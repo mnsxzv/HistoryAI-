@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HistoryAI — Всемирная история</title>
+    <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --text: #1e293b; }
+    body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; display: flex; flex-direction: column; align-items: center; }
+    
+    header { width: 100%; padding: 60px 20px; background: white; text-align: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+    .logo { font-size: 3rem; font-weight: 900; color: var(--primary); letter-spacing: -2px; }
+    
+    .container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1000px; width: 90%; margin-top: 50px; }
+    
+    /* Плавность при наводке */
+    .card { 
+        background: white; padding: 40px; border-radius: 20px; text-align: center; text-decoration: none; color: inherit; 
+        border: 1px solid #e2e8f0; 
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Плавная кривая */
+    }
+    .card:hover { 
+        transform: translateY(-15px) scale(1.02); /* Легкое увеличение и подъем */
+        border-color: var(--primary); 
+        box-shadow: 0 20px 30px rgba(0,0,0,0.1); 
+    }
+    
+    /* Анимация появления страницы игр */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .sub-page { width: 90%; max-width: 800px; padding: 40px 20px; display: none; animation: fadeIn 0.5s ease-out; }
+    
+    .back-btn { padding: 10px 20px; background: #e2e8f0; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+    .back-btn:hover { background: #cbd5e1; }
+    
+    .game-grid { display: grid; grid-template-columns: 1fr; gap: 15px; margin-top: 20px; }
+    
+    /* Анимация появления кнопок заданий */
+    .game-link { 
+        display: block; padding: 15px; background: white; border: 1px solid #e2e8f0; border-radius: 10px; 
+        text-decoration: none; color: var(--text); font-weight: bold;
+        transition: all 0.3s ease;
+        animation: fadeIn 0.5s ease-out forwards;
+        opacity: 0; /* Начальное состояние для анимации */
+    }
+    .game-link:nth-child(1) { animation-delay: 0.1s; }
+    .game-link:nth-child(2) { animation-delay: 0.2s; }
+    .game-link:nth-child(3) { animation-delay: 0.3s; }
+    .game-link:nth-child(4) { animation-delay: 0.4s; }
+    .game-link:nth-child(5) { animation-delay: 0.5s; }
+    
+    .game-link:hover { 
+        background: #eff6ff; border-color: var(--primary); padding-left: 25px; /* "Выезд" ссылки */
+    }
+    
+    footer { width: 100%; padding: 40px; text-align: center; margin-top: 80px; background: #f1f5f9; color: #64748b; }
+</style>
+
+</head>
+<body>
+
+    <header>
+        <div class="logo">HISTORY AI</div>
+        <p>Образовательный портал по всемирной истории</p>
+    </header>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <div class="container" id="main-screen">
+        <a href="https://drive.google.com/drive/folders/18ZAiXPxdvPSQqnhE1c9Y3hVz7nNLrOzr" target="_blank" class="card">
+            <h2>Презентации📚</h2>
+            <p>Учебные материалы по темам</p>
+        </a>
+        <a href="https://drive.google.com/drive/folders/13sIHClGUDMelyxIv5C6Qgi1IgyLYCXUX" target="_blank" class="card">
+            <h2>ИИ Видео🎬</h2>
+            <p>Визуализация исторических событий</p>
+        </a>
+        <div class="card" onclick="openGames()" style="cursor: pointer;">
+            <h2>Игры🎮</h2>
+            <p>Интерактивные задания</p>
+        </div>
+    </div>
+
+    <!-- ОКНО ИГР -->
+    <div id="games-page" class="sub-page">
+        <button class="back-btn" onclick="showMain()">← Назад</button>
+        <h1>Интерактивные игры</h1>
+        
+        <h3>LearningApps</h3>
+        <div class="game-grid">
+            <a href="https://learningapps.org/watch?v=piih92njc26" target="_blank" class="game-link">🧩 Задание 1</a>
+            <a href="https://learningapps.org/watch?v=phff9attn26" target="_blank" class="game-link">🧩 Задание 2</a>
+            <a href="https://learningapps.org/watch?v=pbv4sb4s326" target="_blank" class="game-link">🧩 Задание 3</a>
+            <a href="https://learningapps.org/watch?v=p4k6ti4bk26" target="_blank" class="game-link">🧩 Задание 4</a>
+            <a href="https://learningapps.org/watch?v=pw02pt9yj26" target="_blank" class="game-link">🧩 Задание 5</a>
+        </div>
+
+        <h3 style="margin-top: 30px;">Wordwall</h3>
+        <div class="game-grid">
+            <a href="https://wordwall.net/ru/resource/113348225" target="_blank" class="game-link">⚔️ Задание 1</a>
+            <a href="https://wordwall.net/play/113356/493/230" target="_blank" class="game-link">⚔️ Задание 2</a>
+        </div>
+    </div>
+<footer>
+    <p>© 2026 ISTORIYA AI. Все права защищены.</p>
+    <p>Куратор проекта: <strong>Бакыт Абилашимовна</strong></p>
+</footer>
+
+    <script>
+        function openGames() {
+            document.getElementById('main-screen').style.display = 'none';
+            document.getElementById('games-page').style.display = 'block';
+        }
+        function showMain() {
+            document.getElementById('main-screen').style.display = 'grid';
+            document.getElementById('games-page').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
